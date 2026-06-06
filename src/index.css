@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Geist font family — installed via @fontsource-variable */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+
+/* ---------- Design Tokens ---------- */
+@layer base {
+  :root {
+    --bg-base: #FAFAFA;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F7F7F8;
+    --bg-inset: #F0F0F2;
+
+    --text-primary: #131316;
+    --text-secondary: #5E5F6E;
+    --text-tertiary: #8E8EA0;
+    --text-quaternary: #B5B5BD;
+
+    --border-default: #E8E8EC;
+    --border-strong: #D9D9E0;
+    --border-subtle: #F0F0F2;
+
+    --accent: #6C47FF;
+    --accent-hover: #5A38DB;
+    --accent-subtle: #F0ECFF;
+    --accent-muted: #E0D8FF;
+    --accent-text: #6C47FF;
+
+    --success: #17B169;
+    --success-subtle: #EDFCF2;
+    --danger: #EF4444;
+    --danger-subtle: #FEF2F2;
+
+    --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow-sm: 0 0 0 0.5px rgba(19, 19, 22, 0.08), 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 0 0 0.5px rgba(19, 19, 22, 0.08), 0 2px 4px 0 rgba(0, 0, 0, 0.04), 0 4px 8px 0 rgba(34, 42, 53, 0.04);
+    --shadow-lg: 0 0 0 0.5px rgba(19, 19, 22, 0.1), 0 4px 8px 0 rgba(0, 0, 0, 0.06), 0 8px 16px 0 rgba(34, 42, 53, 0.06);
+    --shadow-navbar: 0 0 0 0.5px rgba(255, 255, 255, 0.9) inset, 0 0 0 0.5px rgba(19, 19, 22, 0.15), 0 2px 3px 0 rgba(0, 0, 0, 0.04), 0 4px 6px 0 rgba(34, 42, 53, 0.04), 0 1px 1px 0 rgba(0, 0, 0, 0.05);
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+
+    --font-body: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', monospace;
+
+    font-family: var(--font-body);
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Subtle light scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-quaternary);
+  }
+
+  /* Selection highlight */
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--accent);
+  }
+}
+
+/* ---------- Layout ---------- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ---------- Card Elevation System ---------- */
+@utility card-base {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+}
+
+@utility card-elevated {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--border-strong);
+  }
+}
+
+@utility card-interactive {
+  background: var(--bg-surface);
+  border: 0.5px solid var(--border-default);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--border-strong);
+  }
+}
+
+/* ---------- Input System ---------- */
+@utility input-field {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: var(--text-quaternary);
+  }
+
+  &:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-subtle);
+  }
+}
+
+/* ---------- Dark Section (for alternating bands) ---------- */
+.section-dark {
+  background: #131316;
+  color: #F7F7F8;
+}
+.section-dark .text-secondary {
+  color: #8E8EA0;
+}
+
+/* ---------- Font Utilities ---------- */
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* ---------- Badge / Pill ---------- */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+@utility pill-accent {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+@utility pill-muted {
+  background: var(--bg-elevated);
+  color: var(--text-tertiary);
+  border: 0.5px solid var(--border-default);
+}
+
+/* ---------- Scrollbar hide ---------- */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ---------- Smooth transitions ---------- */
+@utility transition-default {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
