@@ -82,46 +82,41 @@ const PreviewPage = () => {
     <div className="flex-1 max-w-5xl mx-auto w-full px-6 py-6 flex flex-col gap-5 relative z-10 select-none">
 
       {/* Header bar */}
-      <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#E8E8EC]">
+      <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#D9D1C7]">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#131316] tracking-[-0.01em]">Preview</h2>
-          <p className="text-[13px] text-[#5E5F6E] mt-0.5">Test your portfolio across different screen sizes.</p>
+          <h2 className="page-title">Preview</h2>
+          <p className="text-[13px] text-[#524A42] mt-0.5">Test your portfolio across different screen sizes.</p>
         </div>
 
         {/* Device toggle */}
-        <div className="flex items-center gap-0.5 p-1 rounded-lg bg-[#F7F7F8] border border-[#E8E8EC]">
+        <div className="flex items-center gap-0.5 p-1 rounded-lg bg-[#F2EEE7] border border-[#D9D1C7]">
           {devices.map(({ key, icon: Icon }) => (
             <button
               key={key}
+              aria-label={key + " viewport"} aria-pressed={previewDevice === key}
               onClick={() => dispatch(setPreviewDevice(key))}
-              className={`p-1.5 rounded-md cursor-pointer transition-all ${
+              className={`p-1.5 rounded-md cursor-pointer transition-colors ${
                 previewDevice === key
-                  ? 'bg-white text-[#131316] shadow-[var(--shadow-sm)] border border-[#E8E8EC]'
-                  : 'text-[#8E8EA0] hover:text-[#5E5F6E] border border-transparent'
+                  ? 'bg-white text-[#292620] shadow-[var(--shadow-sm)] border border-[#D9D1C7]'
+                  : 'text-[#685F55] hover:text-[#524A42] border border-transparent'
               }`}
             >
-              <Icon size={15} />
+              <Icon size={16} />
             </button>
           ))}
         </div>
       </div>
 
       {/* Browser Frame */}
-      <div className="flex-1 flex justify-center items-start bg-[#F7F7F8] rounded-2xl border border-[#E8E8EC] p-4 min-h-[480px]">
+      <div className="flex-1 flex justify-center items-start bg-[#F2EEE7] rounded-2xl border border-[#D9D1C7] p-4 min-h-[480px]">
         <motion.div
           layout
-          className={`w-full h-[64vh] rounded-xl overflow-hidden bg-white shadow-[var(--shadow-lg)] border border-[#E8E8EC] relative flex flex-col ${viewportWidth} transition-all duration-300`}
+          className={`w-full h-[64vh] rounded-xl overflow-hidden bg-white shadow-[var(--shadow-lg)] border border-[#D9D1C7] relative flex flex-col ${viewportWidth} transition-colors duration-300`}
         >
           {/* Browser chrome */}
-          <div className="h-9 bg-[#F7F7F8] border-b border-[#E8E8EC] flex items-center px-4 justify-between shrink-0">
-            {/* Traffic lights */}
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FEBC2E]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#28C840]" />
-            </div>
+          <div className="h-9 bg-[#F2EEE7] border-b border-[#D9D1C7] flex items-center px-4 justify-between shrink-0">
             {/* URL bar */}
-            <div className="text-[11px] text-[#8E8EA0] bg-white px-4 py-1 rounded-md border border-[#E8E8EC] max-w-[280px] truncate select-all font-mono">
+            <div className="text-xs text-[#685F55] bg-white px-4 py-1 rounded-md border border-[#D9D1C7] max-w-[280px] truncate select-all font-mono">
               {resumeData.personalInfo.name
                 ? `${resumeData.personalInfo.name.toLowerCase().replace(/\s+/g, '-')}.dev`
                 : 'portfolio.dev'
@@ -140,11 +135,11 @@ const PreviewPage = () => {
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between border-t border-[#E8E8EC] pt-5">
-        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={14} />} iconPosition="left">
+      <div className="flex items-center justify-between border-t border-[#D9D1C7] pt-5">
+        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={16} />} iconPosition="left">
           Back
         </Button>
-        <Button variant="primary" onClick={() => dispatch(nextStep())} icon={<ArrowRight size={14} />} iconPosition="right">
+        <Button variant="primary" onClick={() => dispatch(nextStep())} icon={<ArrowRight size={16} />} iconPosition="right">
           Export code
         </Button>
       </div>

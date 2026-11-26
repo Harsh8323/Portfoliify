@@ -18,9 +18,7 @@ const GlassCard = ({
       opacity: 1,
       y: 0,
       transition: {
-        type: 'spring',
-        stiffness: 200,
-        damping: 24,
+        duration: 0.3, ease: [0.22, 1, 0.36, 1],
         delay
       }
     }
@@ -32,8 +30,8 @@ const GlassCard = ({
       initial="hidden"
       animate="visible"
       onClick={onClick}
-      className={`bg-white border-[0.5px] border-[#E8E8EC] rounded-xl overflow-hidden transition-all duration-200 ${
-        hoverEffect ? 'shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[#D9D9E0]' : 'shadow-[var(--shadow-sm)]'
+      className={`bg-white border-[0.5px] border-[#D9D1C7] rounded-xl overflow-hidden transition-colors duration-200 ${
+        hoverEffect ? 'shadow-[var(--shadow-sm)] hover:shadow-[var(--shadow-md)] hover:border-[#BFB2A5]' : 'shadow-[var(--shadow-sm)]'
       } ${onClick ? 'cursor-pointer' : ''} ${className}`}
     >
       {children}

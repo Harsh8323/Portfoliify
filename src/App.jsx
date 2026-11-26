@@ -1,7 +1,7 @@
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import { useSelector } from 'react-redux';
 import Navbar from './components/Layout/Navbar';
-import AnimatedBackground from './components/UI/AnimatedBackground';
 import LandingPage from './pages/LandingPage';
 import UploadPage from './pages/UploadPage';
 import ReviewPage from './pages/ReviewPage';
@@ -35,13 +35,14 @@ function App() {
   };
 
   return (
-    <div className="app-container">
-      <AnimatedBackground />
+    <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.3 }}>
+    <div className={currentStep === "landing" ? "app-container" : "app-container workspace"}>
       <Navbar />
       <main className="flex-1 flex flex-col z-10 relative">
         {renderStepPage()}
       </main>
     </div>
+    </MotionConfig>
   );
 }
 

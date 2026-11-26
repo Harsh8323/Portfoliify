@@ -2,36 +2,38 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Geist font family — installed via @fontsource-variable */
-@import "@fontsource-variable/geist";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
 @import "@fontsource-variable/geist-mono";
 
 
 /* ---------- Design Tokens ---------- */
 @layer base {
   :root {
-    --bg-base: #FAFAFA;
+    --bg-base: #F9F7F0;
     --bg-surface: #FFFFFF;
-    --bg-elevated: #F7F7F8;
-    --bg-inset: #F0F0F2;
+    --bg-elevated: #F1F1E8;
+    --bg-inset: #E9EAE1;
 
-    --text-primary: #131316;
-    --text-secondary: #5E5F6E;
-    --text-tertiary: #8E8EA0;
-    --text-quaternary: #B5B5BD;
+    --text-primary: #103B38;
+    --text-secondary: #455854;
+    --text-tertiary: #5B6B64;
+    --text-quaternary: #5B6B64;
 
-    --border-default: #E8E8EC;
-    --border-strong: #D9D9E0;
-    --border-subtle: #F0F0F2;
+    --border-default: #DCDDD2;
+    --border-strong: #BEC9BB;
+    --border-subtle: #E9EAE1;
 
-    --accent: #6C47FF;
-    --accent-hover: #5A38DB;
-    --accent-subtle: #F0ECFF;
-    --accent-muted: #E0D8FF;
-    --accent-text: #6C47FF;
+    --accent: #104743;
+    --accent-hover: #0A3633;
+    --accent-subtle: #E7EFE9;
+    --accent-muted: #CFDFD3;
+    --accent-text: #104743;
 
-    --success: #17B169;
+    --success: #217047;
     --success-subtle: #EDFCF2;
-    --danger: #EF4444;
+    --danger: #B33137;
     --danger-subtle: #FEF2F2;
 
     --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
@@ -45,7 +47,7 @@
     --radius-lg: 12px;
     --radius-xl: 16px;
 
-    --font-body: 'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', monospace;
 
     font-family: var(--font-body);
@@ -153,11 +155,11 @@
 
 /* ---------- Dark Section (for alternating bands) ---------- */
 .section-dark {
-  background: #131316;
-  color: #F7F7F8;
+  background: #103B38;
+  color: #F1F1E8;
 }
 .section-dark .text-secondary {
-  color: #8E8EA0;
+  color: #5B6B64;
 }
 
 /* ---------- Font Utilities ---------- */
@@ -201,3 +203,42 @@
 @utility transition-default {
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
+
+
+.page-title {font-size:clamp(28px,3vw,36px);line-height:1.15;font-weight:500}
+.hero-title {font-size:clamp(40px,5vw,72px);font-weight:500;line-height:1.04;letter-spacing:-.03em}
+.navigation {display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 max(24px,calc((100vw - 1104px)/2));min-height:64px;background:#181a1e;color:#f4f5f7}
+.navigation button {cursor:pointer}
+.wordmark {font-size:18px;font-weight:600}
+.nav-link,.session-tools {font-size:14px}
+.workspace main {min-width:0}
+.workspace main > div {padding-top:32px;padding-bottom:32px}
+.step-index {display:flex;gap:4px}
+.step-index button,.session-tools button {display:flex;align-items:center;gap:12px;min-height:36px;padding:0 12px;border-radius:8px;text-align:left;font-size:14px}
+.step-index span {font-family:var(--font-mono);font-size:12px;font-variant-numeric:tabular-nums}
+.step-index button[aria-current] {background:#343840;color:white}
+.step-index button:disabled {color:#a1a4ab;cursor:default}
+.navigation button:hover:enabled {color:white;text-decoration:underline;text-underline-offset:4px}
+.session-tools {display:grid;gap:8px;color:#ced1d7}
+.session-tools > span {overflow-wrap:anywhere}
+.app-container :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.navigation :focus-visible {outline-color:white}
+.app-container .lucide {stroke-width:1.5}
+@media(min-width:900px){
+ .workspace {display:grid;grid-template-columns:240px minmax(0,1fr)}
+ .workspace .navigation {position:sticky;top:0;height:100dvh;align-items:stretch;justify-content:flex-start;flex-direction:column;padding:32px 20px}
+ .workspace .wordmark {align-self:flex-start;margin-left:12px}
+ .step-index {flex-direction:column;margin-top:24px}
+ .session-tools {margin-top:auto;border-top:1px solid #383c43;padding-top:16px}
+}
+@media(max-width:899px){
+ .workspace .navigation {display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 16px}
+ .workspace .wordmark {justify-self:start}
+ .step-index {order:3;grid-column:1/-1;overflow-x:auto}
+ .step-index button {gap:4px;padding:0 8px;white-space:nowrap}
+ .session-tools > span {display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+

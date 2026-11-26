@@ -2,11 +2,10 @@ import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { setResumeData } from '../store/resumeSlice';
 import { nextStep } from '../store/uiSlice';
-import GlassCard from '../components/UI/GlassCard';
 import Button from '../components/UI/Button';
 import { extractTextFromPdf } from '../utils/pdfParser';
 import { parseResumeText } from '../utils/resumeParser';
-import { Upload, FileText, Loader2, AlertCircle, CheckCircle2, ArrowRight, AlertTriangle } from 'lucide-react';
+import { LockKeyhole, Upload, FileText, Loader2, AlertCircle, CheckCircle2, ArrowRight, AlertTriangle } from 'lucide-react';
 
 const PARSING_STEPS = [
   "Reading PDF document...",
@@ -141,34 +140,30 @@ const UploadPage = () => {
   };
 
   return (
-    <div className="flex-1 flex justify-center items-center py-12 md:py-24 px-6 relative z-10">
-      <GlassCard className="w-full max-w-md p-8 flex flex-col gap-6" hoverEffect={false}>
-
-        {/* Header */}
-        <div>
-          <h2 className="text-[20px] font-semibold text-[#131316] tracking-[-0.01em]">Upload your resume</h2>
-          <p className="text-[13px] text-[#5E5F6E] mt-1 leading-relaxed">
-            Provide a PDF resume. Everything is processed locally in your browser.
-          </p>
-        </div>
-
+    <div className="intake-page">
+      <header className="intake-heading">
+        <h2 className="page-title">Upload your resume</h2>
+        <p>Start with your PDF. You can edit the extracted details in the next step.</p>
+      </header>
+      <div className="intake-layout">
+      <section className="intake-file" aria-label="Resume upload">
         {isProcessing ? (
           /* Progress state */
-          <div className="w-full bg-[#F7F7F8] rounded-lg p-5 flex flex-col gap-3 border border-[#E8E8EC]">
-            <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#E8E8EC]">
-              <span className="text-[12px] font-medium text-[#5E5F6E]">Processing</span>
-              <Loader2 className="animate-spin text-[#6C47FF]" size={14} />
+          <div className="w-full bg-[#F2EEE7] rounded-lg p-5 flex flex-col gap-3 border border-[#D9D1C7]">
+            <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#D9D1C7]">
+              <span className="text-[12px] font-medium text-[#524A42]">Processing</span>
+              <Loader2 className="animate-spin text-[#322C26]" size={16} />
             </div>
 
             <div className="flex flex-col gap-2.5">
               {logProgress.map((log, idx) => (
                 <div key={idx} className="flex items-center gap-2.5 text-[13px]">
                   {log.status === 'running' ? (
-                    <div className="w-4 h-4 rounded-full border-2 border-[#6C47FF] border-t-transparent animate-spin flex-shrink-0" />
+                    <div className="w-4 h-4 rounded-full border-2 border-[#322C26] border-t-transparent animate-spin flex-shrink-0" />
                   ) : (
-                    <CheckCircle2 size={16} className="text-[#17B169] flex-shrink-0" />
+                    <CheckCircle2 size={16} className="text-[#217047] flex-shrink-0" />
                   )}
-                  <span className={log.status === 'running' ? 'text-[#131316] font-medium' : 'text-[#8E8EA0]'}>
+                  <span className={log.status === 'running' ? 'text-[#292620] font-medium' : 'text-[#685F55]'}>
                     {log.text}
                   </span>
                 </div>
@@ -177,46 +172,21 @@ const UploadPage = () => {
           </div>
         ) : (
           /* Drop zone */
-          <div
-            onDragEnter={handleDrag}
-            onDragOver={handleDrag}
-            onDragLeave={handleDrag}
-            onDrop={handleDrop}
-            onClick={() => !isProcessing && fileInputRef.current.click()}
-            className={`w-full min-h-[180px] border-2 border-dashed rounded-xl flex flex-col justify-center items-center gap-4 cursor-pointer py-10 px-4 transition-all duration-200 ${
-              isDragActive
-                ? 'border-[#6C47FF] bg-[#F0ECFF]'
-                : 'border-[#D9D9E0] bg-[#F7F7F8] hover:bg-[#F0F0F2] hover:border-[#B5B5BD]'
-            }`}
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-colors ${
-              isDragActive ? 'bg-[#6C47FF] text-white' : 'bg-white border border-[#E8E8EC] text-[#8E8EA0] shadow-[var(--shadow-xs)]'
-            }`}>
-              {isDragActive ? <FileText size={20} /> : <Upload size={20} />}
-            </div>
-
-            <div className="text-center flex flex-col gap-1">
-              <span className="text-[14px] font-medium text-[#131316]">
-                {isDragActive ? 'Drop to upload' : 'Drop your PDF here'}
-              </span>
-              <span className="text-[12px] text-[#8E8EA0]">
-                or click to browse · PDF up to 10MB
-              </span>
-            </div>
-          </div>
+          <>
+            <input ref={fileInputRef} type="file" accept=".pdf" onChange={handleFileChange} hidden />
+            <button type="button" className="intake-drop" data-dragging={isDragActive}
+              onDragEnter={handleDrag} onDragOver={handleDrag} onDragLeave={handleDrag} onDrop={handleDrop}
+              onClick={() => fileInputRef.current.click()}>
+              <FileText size={36} />
+              <strong>{isDragActive ? 'Release to upload' : 'Drop your PDF here'}</strong>
+              <span className="intake-browse"><Upload size={16} /> Browse files</span>
+            </button>
+          </>
         )}
 
         {/* Error */}
         {error && (
-          <div className="flex items-start gap-2.5 p-3.5 bg-[#FEF2F2] border border-[#FECACA] text-[13px] text-[#EF4444] rounded-lg">
+          <div className="flex items-start gap-2.5 p-3.5 bg-[#FEF2F2] border border-[#FECACA] text-[13px] text-[#B33137] rounded-lg">
             <AlertCircle size={16} className="flex-shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               <span className="font-semibold block mb-0.5">Upload failed</span>
@@ -238,7 +208,7 @@ const UploadPage = () => {
             <Button
               variant="secondary"
               onClick={() => { setWarnings([]); dispatch(nextStep()); }}
-              icon={<ArrowRight size={14} />}
+              icon={<ArrowRight size={16} />}
               iconPosition="right"
               className="self-end text-[12px] px-3 py-1.5"
             >
@@ -247,13 +217,17 @@ const UploadPage = () => {
           </div>
         )}
 
-        {/* Privacy note */}
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-[#B5B5BD] font-medium">
-          <span>🔒</span>
-          <span>Processed entirely in your browser</span>
-        </div>
-
-      </GlassCard>
+        <p className="intake-privacy"><LockKeyhole size={16} /> Your PDF stays in this browser</p>
+      </section>
+      <aside className="intake-specs">
+        <div className="intake-art" aria-hidden="true" />
+        <h3>File requirements</h3>
+        <dl><div><dt>Format</dt><dd>PDF</dd></div>
+          <div><dt>Maximum size</dt><dd>10 MB</dd></div>
+          <div><dt>Contents</dt><dd>Selectable text</dd></div>
+        </dl>
+      </aside>
+      </div>
     </div>
   );
 };

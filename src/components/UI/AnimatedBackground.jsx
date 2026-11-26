@@ -11,7 +11,7 @@ const AnimatedBackground = () => {
       <div
         className="absolute inset-0 opacity-40"
         style={{
-          background: 'radial-gradient(ellipse 80% 60% at 50% 30%, rgba(108, 71, 255, 0.06) 0%, rgba(108, 71, 255, 0.02) 40%, transparent 70%)',
+          background: 'radial-gradient(ellipse 80% 60% at 50% 30%, rgba(34, 96, 72, 0.06) 0%, rgba(34, 96, 72, 0.02) 40%, transparent 70%)',
         }}
       />
       {/* Secondary subtle peach wash at bottom-right */}

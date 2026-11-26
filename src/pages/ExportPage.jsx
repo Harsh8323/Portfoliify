@@ -52,10 +52,10 @@ const ExportPage = () => {
     <div className="flex-1 max-w-5xl mx-auto w-full px-6 py-6 flex flex-col gap-5 relative z-10 select-none">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E8E8EC]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#D9D1C7]">
         <div>
-          <h2 className="text-[20px] font-semibold text-[#131316] tracking-[-0.01em]">Export your portfolio</h2>
-          <p className="text-[13px] text-[#5E5F6E] mt-0.5">
+          <h2 className="page-title">Export your portfolio</h2>
+          <p className="text-[13px] text-[#524A42] mt-0.5">
             Download the complete React + Tailwind source code as a ZIP package.
           </p>
         </div>
@@ -63,7 +63,7 @@ const ExportPage = () => {
           variant="primary"
           onClick={handleDownload}
           disabled={downloading}
-          icon={<Download size={14} className={downloading ? 'animate-bounce' : ''} />}
+          icon={<Download size={16} />}
           iconPosition="left"
           className="px-5 py-2.5 font-semibold"
         >
@@ -71,11 +71,11 @@ const ExportPage = () => {
         </Button>
       </div>
 
-      <div className="grid md:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
 
         {/* File explorer */}
-        <div className="md:col-span-1 flex flex-col gap-3">
-          <span className="text-[12px] font-medium text-[#8E8EA0] pl-1">Files</span>
+        <div className="md:col-span-1 min-w-0 flex flex-col gap-3">
+          <span className="text-[12px] font-medium text-[#685F55] pl-1">Files</span>
 
           <div className="flex md:flex-col overflow-x-auto gap-0.5 pb-2 md:pb-0">
             {fileKeys.map(filepath => {
@@ -86,13 +86,13 @@ const ExportPage = () => {
                 <button
                   key={filepath}
                   onClick={() => setActiveFile(filepath)}
-                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition-all md:w-full text-left whitespace-nowrap ${
+                  className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium cursor-pointer transition-colors md:w-full text-left whitespace-nowrap ${
                     isActive
-                      ? 'bg-[#F0ECFF] text-[#6C47FF]'
-                      : 'bg-transparent text-[#5E5F6E] hover:text-[#131316] hover:bg-[#F7F7F8]'
+                      ? 'bg-[#F6E3D6] text-[#322C26]'
+                      : 'bg-transparent text-[#524A42] hover:text-[#292620] hover:bg-[#F2EEE7]'
                   }`}
                 >
-                  <FileCode size={13} className={isActive ? 'text-[#6C47FF]' : 'text-[#B5B5BD]'} />
+                  <FileCode size={16} className={isActive ? 'text-[#322C26]' : 'text-[#685F55]'} />
                   <span>{basename}</span>
                 </button>
               );
@@ -101,33 +101,33 @@ const ExportPage = () => {
 
           {/* Quick start guide */}
           <GlassCard hoverEffect={false} className="p-4 mt-2 hidden md:flex flex-col gap-3">
-            <h4 className="text-[12px] font-semibold text-[#131316] flex items-center gap-1.5">
-              <Info size={12} className="text-[#6C47FF]" />
+            <h4 className="text-[12px] font-semibold text-[#292620] flex items-center gap-1.5">
+              <Info size={16} className="text-[#322C26]" />
               Quick start
             </h4>
-            <ol className="text-[12px] text-[#5E5F6E] leading-relaxed list-decimal pl-4 flex flex-col gap-2">
+            <ol className="text-[12px] text-[#524A42] leading-relaxed list-decimal pl-4 flex flex-col gap-2">
               <li>Unzip the downloaded file</li>
               <li>Open terminal in that folder</li>
-              <li>Run <code className="bg-[#F7F7F8] border border-[#E8E8EC] px-1.5 py-0.5 rounded text-[#6C47FF] font-mono text-[11px]">npm install</code></li>
-              <li>Run <code className="bg-[#F7F7F8] border border-[#E8E8EC] px-1.5 py-0.5 rounded text-[#6C47FF] font-mono text-[11px]">npm run dev</code></li>
+              <li>Run <code className="bg-[#F2EEE7] border border-[#D9D1C7] px-1.5 py-0.5 rounded text-[#322C26] font-mono text-xs">npm install</code></li>
+              <li>Run <code className="bg-[#F2EEE7] border border-[#D9D1C7] px-1.5 py-0.5 rounded text-[#322C26] font-mono text-xs">npm run dev</code></li>
             </ol>
           </GlassCard>
         </div>
 
         {/* Code viewer */}
-        <div className="md:col-span-3 flex flex-col gap-2">
+        <div className="md:col-span-3 min-w-0 flex flex-col gap-2">
           <div className="flex justify-between items-center px-1">
-            <span className="text-[12px] font-mono text-[#8E8EA0]">{activeFile}</span>
+            <span className="text-[12px] font-mono text-[#685F55]">{activeFile}</span>
             <button
               onClick={handleCopy}
-              className="text-[12px] text-[#6C47FF] hover:text-[#5A38DB] font-medium flex items-center gap-1.5 cursor-pointer bg-[#F0ECFF] hover:bg-[#E0D8FF] px-2.5 py-1.5 rounded-md transition-all"
+              className="text-[12px] text-[#322C26] hover:text-[#453B32] font-medium flex items-center gap-1.5 cursor-pointer bg-[#F6E3D6] hover:bg-[#EDD0BD] px-2.5 py-1.5 rounded-md transition-colors"
             >
-              {copied ? <Check size={12} strokeWidth={3} className="text-[#17B169]" /> : <Copy size={12} />}
-              <span>{copied ? 'Copied!' : 'Copy'}</span>
+              {copied ? <Check size={16} strokeWidth={3} className="text-[#217047]" /> : <Copy size={16} />}
+              <span>{copied ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
 
-          <div className="border border-[#E8E8EC] rounded-xl overflow-hidden text-[13px] max-h-[50vh] md:max-h-[58vh] overflow-y-auto shadow-[var(--shadow-sm)]">
+          <div className="border border-[#D9D1C7] rounded-xl overflow-hidden text-[13px] max-h-[50vh] md:max-h-[58vh] overflow-y-auto shadow-[var(--shadow-sm)]">
             <SyntaxHighlighter
               language={getLanguage(activeFile)}
               style={oneLight}
@@ -146,12 +146,12 @@ const ExportPage = () => {
       </div>
 
       {/* Footer controls */}
-      <div className="flex items-center justify-between border-t border-[#E8E8EC] pt-5 mt-2">
-        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={14} />} iconPosition="left">
+      <div className="flex items-center justify-between border-t border-[#D9D1C7] pt-5 mt-2">
+        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={16} />} iconPosition="left">
           Back
         </Button>
-        <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#17B169]">
-          <CheckCircle size={14} />
+        <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#217047]">
+          <CheckCircle size={16} />
           <span>Ready to download</span>
         </div>
       </div>

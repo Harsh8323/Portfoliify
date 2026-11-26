@@ -25,8 +25,8 @@ const TABS = [
   { id: 'education', label: 'Education', icon: GraduationCap },
 ];
 
-const inputClass = "w-full px-3 py-2 rounded-lg bg-white border border-[#D9D9E0] focus:border-[#6C47FF] focus:shadow-[0_0_0_3px_rgba(108,71,255,0.1)] outline-none text-[#131316] text-[13px] transition-all placeholder:text-[#B5B5BD]";
-const labelClass = "block text-[12px] font-medium text-[#5E5F6E] mb-1.5";
+const inputClass = "w-full px-3 py-2 rounded-lg bg-white border border-[#BFB2A5] focus:border-[#322C26] outline-none text-[#292620] text-[13px] transition-colors placeholder:text-[#685F55]";
+const labelClass = "block text-[12px] font-medium text-[#524A42] mb-1.5";
 
 /**
  * Review page — tabbed form for editing parsed resume data.
@@ -136,22 +136,22 @@ const ReviewPage = () => {
   const renderExperience = () => (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-medium text-[#5E5F6E]">{resume.experience.length} entries</span>
-        <Button variant="secondary" onClick={() => dispatch(addExperience())} icon={<Plus size={13} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
+        <span className="text-[13px] font-medium text-[#524A42]">{resume.experience.length} entries</span>
+        <Button variant="secondary" onClick={() => dispatch(addExperience())} icon={<Plus size={16} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
           Add
         </Button>
       </div>
 
       <div className="flex flex-col gap-4">
         {resume.experience.map((job, idx) => (
-          <div key={job.id} className="border border-[#E8E8EC] bg-[#F7F7F8] rounded-xl p-5 flex flex-col gap-4">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8E8EC]">
-              <span className="text-[13px] font-medium text-[#131316]">Position {idx + 1}</span>
+          <div key={job.id} className="border border-[#D9D1C7] bg-[#F2EEE7] rounded-xl p-5 flex flex-col gap-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#D9D1C7]">
+              <span className="text-[13px] font-medium text-[#292620]">Position {idx + 1}</span>
               <button
                 onClick={() => dispatch(deleteExperience(job.id))}
-                className="p-1.5 rounded-md hover:bg-[#FEF2F2] text-[#B5B5BD] hover:text-[#EF4444] transition-colors cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-[#FEF2F2] text-[#685F55] hover:text-[#B33137] transition-colors cursor-pointer"
               >
-                <Trash2 size={14} />
+                <Trash2 size={16} />
               </button>
             </div>
 
@@ -181,10 +181,10 @@ const ReviewPage = () => {
                     placeholder={job.current ? 'Present' : 'e.g. Jan 2023'}
                     onChange={(e) => dispatch(updateExperience({ id: job.id, updates: { endDate: e.target.value } }))}
                     className={`flex-1 ${inputClass} disabled:opacity-50`} />
-                  <label className="flex items-center gap-1.5 text-[12px] text-[#5E5F6E] cursor-pointer select-none whitespace-nowrap">
+                  <label className="flex items-center gap-1.5 text-[12px] text-[#524A42] cursor-pointer select-none whitespace-nowrap">
                     <input type="checkbox" checked={job.current}
                       onChange={(e) => dispatch(updateExperience({ id: job.id, updates: { current: e.target.checked, endDate: e.target.checked ? 'Present' : '' } }))}
-                      className="accent-[#6C47FF] rounded" />
+                      className="accent-[#322C26] rounded" />
                     Current
                   </label>
                 </div>
@@ -205,22 +205,22 @@ const ReviewPage = () => {
   const renderProjects = () => (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-medium text-[#5E5F6E]">{resume.projects.length} projects</span>
-        <Button variant="secondary" onClick={() => dispatch(addProject())} icon={<Plus size={13} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
+        <span className="text-[13px] font-medium text-[#524A42]">{resume.projects.length} projects</span>
+        <Button variant="secondary" onClick={() => dispatch(addProject())} icon={<Plus size={16} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
           Add
         </Button>
       </div>
 
       <div className="flex flex-col gap-4">
         {resume.projects.map((proj, idx) => (
-          <div key={proj.id} className="border border-[#E8E8EC] bg-[#F7F7F8] rounded-xl p-5 flex flex-col gap-4">
-            <div className="flex justify-between items-center pb-3 border-b border-[#E8E8EC]">
-              <span className="text-[13px] font-medium text-[#131316]">Project {idx + 1}</span>
+          <div key={proj.id} className="border border-[#D9D1C7] bg-[#F2EEE7] rounded-xl p-5 flex flex-col gap-4">
+            <div className="flex justify-between items-center pb-3 border-b border-[#D9D1C7]">
+              <span className="text-[13px] font-medium text-[#292620]">Project {idx + 1}</span>
               <button
                 onClick={() => dispatch(deleteProject(proj.id))}
-                className="p-1.5 rounded-md hover:bg-[#FEF2F2] text-[#B5B5BD] hover:text-[#EF4444] transition-colors cursor-pointer"
+                className="p-1.5 rounded-md hover:bg-[#FEF2F2] text-[#685F55] hover:text-[#B33137] transition-colors cursor-pointer"
               >
-                <Trash2 size={14} />
+                <Trash2 size={16} />
               </button>
             </div>
 
@@ -274,27 +274,27 @@ const ReviewPage = () => {
   const renderSkills = () => (
     <div className="flex flex-col gap-5">
       <div className="flex items-center justify-between">
-        <span className="text-[13px] font-medium text-[#5E5F6E]">{resume.skills.length} categories</span>
-        <Button variant="secondary" onClick={handleAddCategory} icon={<Plus size={13} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
+        <span className="text-[13px] font-medium text-[#524A42]">{resume.skills.length} categories</span>
+        <Button variant="secondary" onClick={handleAddCategory} icon={<Plus size={16} />} iconPosition="left" className="text-[12px] px-3 py-1.5">
           Add category
         </Button>
       </div>
 
       <div className="grid md:grid-cols-2 gap-4">
         {resume.skills.map((cat, idx) => (
-          <div key={idx} className="border border-[#E8E8EC] bg-[#F7F7F8] rounded-xl p-5 flex flex-col gap-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E8E8EC]">
+          <div key={idx} className="border border-[#D9D1C7] bg-[#F2EEE7] rounded-xl p-5 flex flex-col gap-4">
+            <div className="flex items-center justify-between pb-2 border-b border-[#D9D1C7]">
               <input
                 type="text"
                 value={cat.category}
                 onChange={(e) => dispatch(updateSkillCategory({ index: idx, category: e.target.value }))}
-                className="bg-transparent font-semibold text-[#131316] text-[14px] border-b border-transparent focus:border-[#6C47FF] outline-none"
+                className="bg-transparent font-semibold text-[#292620] text-[14px] border-b border-transparent focus:border-[#322C26] outline-none"
               />
               <button
                 onClick={() => dispatch(deleteSkillCategory(idx))}
-                className="p-1 rounded-md hover:bg-[#FEF2F2] text-[#B5B5BD] hover:text-[#EF4444] cursor-pointer transition-colors"
+                className="p-1 rounded-md hover:bg-[#FEF2F2] text-[#685F55] hover:text-[#B33137] cursor-pointer transition-colors"
               >
-                <X size={12} />
+                <X size={16} />
               </button>
             </div>
 
@@ -303,17 +303,17 @@ const ReviewPage = () => {
               {cat.items.map((skill, sIdx) => (
                 <span
                   key={sIdx}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#E8E8EC] text-[#131316] text-[12px] font-medium cursor-pointer hover:border-[#EF4444] hover:bg-[#FEF2F2] hover:text-[#EF4444] transition-all shadow-[var(--shadow-xs)]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-[#D9D1C7] text-[#292620] text-[12px] font-medium cursor-pointer hover:border-[#B33137] hover:bg-[#FEF2F2] hover:text-[#B33137] transition-colors shadow-[var(--shadow-xs)]"
                   onClick={() => dispatch(removeSkillItem({ categoryIndex: idx, item: skill }))}
                 >
                   {skill}
-                  <X size={10} className="text-[#B5B5BD]" />
+                  <X size={10} className="text-[#685F55]" />
                 </span>
               ))}
             </div>
 
             {/* Add skill input */}
-            <div className="flex gap-2 pt-2 border-t border-[#E8E8EC]">
+            <div className="flex gap-2 pt-2 border-t border-[#D9D1C7]">
               <input
                 type="text"
                 placeholder="Add skill..."
@@ -324,9 +324,9 @@ const ReviewPage = () => {
               />
               <button
                 onClick={() => handleAddSkillItem(idx)}
-                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#E8E8EC] text-[#5E5F6E] hover:text-[#131316] hover:bg-[#F7F7F8] cursor-pointer transition-all shadow-[var(--shadow-xs)]"
+                className="px-2.5 py-1.5 rounded-lg bg-white border border-[#D9D1C7] text-[#524A42] hover:text-[#292620] hover:bg-[#F2EEE7] cursor-pointer transition-colors shadow-[var(--shadow-xs)]"
               >
-                <Plus size={12} />
+                <Plus size={16} />
               </button>
             </div>
           </div>
@@ -340,25 +340,25 @@ const ReviewPage = () => {
       {/* Education */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-[13px] font-medium text-[#5E5F6E] flex items-center gap-1.5">
-            <GraduationCap size={14} className="text-[#6C47FF]" />
+          <h3 className="text-[13px] font-medium text-[#524A42] flex items-center gap-1.5">
+            <GraduationCap size={16} className="text-[#322C26]" />
             Education
           </h3>
           <button
             onClick={() => dispatch(addEducation())}
-            className="text-[12px] font-medium text-[#6C47FF] hover:text-[#5A38DB] flex items-center gap-1 cursor-pointer"
+            className="text-[12px] font-medium text-[#322C26] hover:text-[#453B32] flex items-center gap-1 cursor-pointer"
           >
-            <Plus size={11} /> Add
+            <Plus size={16} /> Add
           </button>
         </div>
 
         {resume.education.map((edu, idx) => (
-          <div key={edu.id} className="border border-[#E8E8EC] bg-[#F7F7F8] rounded-xl p-4 flex flex-col gap-3">
-            <div className="flex justify-between items-center pb-2 border-b border-[#E8E8EC]">
-              <span className="text-[12px] text-[#8E8EA0]">Entry {idx + 1}</span>
+          <div key={edu.id} className="border border-[#D9D1C7] bg-[#F2EEE7] rounded-xl p-4 flex flex-col gap-3">
+            <div className="flex justify-between items-center pb-2 border-b border-[#D9D1C7]">
+              <span className="text-[12px] text-[#685F55]">Entry {idx + 1}</span>
               <button onClick={() => dispatch(deleteEducation(edu.id))}
-                className="p-1 rounded hover:bg-[#FEF2F2] text-[#B5B5BD] hover:text-[#EF4444] cursor-pointer">
-                <Trash2 size={12} />
+                className="p-1 rounded hover:bg-[#FEF2F2] text-[#685F55] hover:text-[#B33137] cursor-pointer">
+                <Trash2 size={16} />
               </button>
             </div>
             <input type="text" value={edu.institution} placeholder="University"
@@ -390,25 +390,25 @@ const ReviewPage = () => {
       {/* Certifications */}
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-[13px] font-medium text-[#5E5F6E] flex items-center gap-1.5">
-            <Award size={14} className="text-[#6C47FF]" />
+          <h3 className="text-[13px] font-medium text-[#524A42] flex items-center gap-1.5">
+            <Award size={16} className="text-[#322C26]" />
             Certifications
           </h3>
           <button
             onClick={() => dispatch(addCertification())}
-            className="text-[12px] font-medium text-[#6C47FF] hover:text-[#5A38DB] flex items-center gap-1 cursor-pointer"
+            className="text-[12px] font-medium text-[#322C26] hover:text-[#453B32] flex items-center gap-1 cursor-pointer"
           >
-            <Plus size={11} /> Add
+            <Plus size={16} /> Add
           </button>
         </div>
 
         {resume.certifications.map((cert, idx) => (
-          <div key={cert.id} className="border border-[#E8E8EC] bg-[#F7F7F8] rounded-xl p-4 flex flex-col gap-3">
-            <div className="flex justify-between items-center pb-2 border-b border-[#E8E8EC]">
-              <span className="text-[12px] text-[#8E8EA0]">Entry {idx + 1}</span>
+          <div key={cert.id} className="border border-[#D9D1C7] bg-[#F2EEE7] rounded-xl p-4 flex flex-col gap-3">
+            <div className="flex justify-between items-center pb-2 border-b border-[#D9D1C7]">
+              <span className="text-[12px] text-[#685F55]">Entry {idx + 1}</span>
               <button onClick={() => dispatch(deleteCertification(cert.id))}
-                className="p-1 rounded hover:bg-[#FEF2F2] text-[#B5B5BD] hover:text-[#EF4444] cursor-pointer">
-                <Trash2 size={12} />
+                className="p-1 rounded hover:bg-[#FEF2F2] text-[#685F55] hover:text-[#B33137] cursor-pointer">
+                <Trash2 size={16} />
               </button>
             </div>
             <input type="text" value={cert.name} placeholder="Certification name"
@@ -443,13 +443,13 @@ const ReviewPage = () => {
     <div className="flex-1 max-w-4xl mx-auto w-full px-6 py-6 flex flex-col gap-5 relative z-10 select-none">
 
       {/* Header */}
-      <div className="pb-4 border-b border-[#E8E8EC]">
-        <h2 className="text-[20px] font-semibold text-[#131316] tracking-[-0.01em]">Review your data</h2>
-        <p className="text-[13px] text-[#5E5F6E] mt-1">Verify and edit the information extracted from your resume.</p>
+      <div className="pb-4 border-b border-[#D9D1C7]">
+        <h2 className="page-title">Review your resume</h2>
+        <p className="text-[13px] text-[#524A42] mt-1">Verify and edit the information extracted from your resume.</p>
       </div>
 
       {/* Tab bar */}
-      <div className="flex overflow-x-auto gap-1 pb-1 scrollbar-none border-b border-[#E8E8EC]">
+      <div className="flex overflow-x-auto gap-1 pb-1 scrollbar-none border-b border-[#D9D1C7]">
         {TABS.map(tab => {
           const Icon = tab.icon;
           const isActive = tab.id === activeTab;
@@ -457,13 +457,13 @@ const ReviewPage = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium transition-all whitespace-nowrap cursor-pointer border-none outline-none ${
+              className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer border-none outline-none ${
                 isActive
-                  ? 'bg-[#F0ECFF] text-[#6C47FF]'
-                  : 'bg-transparent text-[#8E8EA0] hover:text-[#131316] hover:bg-[#F7F7F8]'
+                  ? 'bg-[#F6E3D6] text-[#322C26]'
+                  : 'bg-transparent text-[#685F55] hover:text-[#292620] hover:bg-[#F2EEE7]'
               }`}
             >
-              <Icon size={14} className={isActive ? 'text-[#6C47FF]' : 'text-[#B5B5BD]'} />
+              <Icon size={16} className={isActive ? 'text-[#322C26]' : 'text-[#685F55]'} />
               {tab.label}
             </button>
           );
@@ -488,11 +488,11 @@ const ReviewPage = () => {
       </div>
 
       {/* Navigation */}
-      <div className="flex items-center justify-between border-t border-[#E8E8EC] pt-5">
-        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={14} />} iconPosition="left">
+      <div className="flex items-center justify-between border-t border-[#D9D1C7] pt-5">
+        <Button variant="secondary" onClick={() => dispatch(prevStep())} icon={<ArrowLeft size={16} />} iconPosition="left">
           Back
         </Button>
-        <Button variant="primary" onClick={() => dispatch(nextStep())} icon={<ArrowRight size={14} />} iconPosition="right">
+        <Button variant="primary" onClick={() => dispatch(nextStep())} icon={<ArrowRight size={16} />} iconPosition="right">
           Choose template
         </Button>
       </div>
