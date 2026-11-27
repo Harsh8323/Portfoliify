@@ -8,6 +8,7 @@ import { templates, getTemplate, accentFor } from '../../templates/registry.js'
 import { resetAccent, setAccent, setDevice, setTemplate } from '../../store/builderSlice.js'
 import { ease } from '../../lib/motion.js'
 import { cn } from '../../lib/cn.js'
+import { previewUrl } from '../../lib/preview.js'
 
 // The check on a swatch flips to ink on pale accents so it stays readable.
 function checkColor(hex) {
@@ -55,7 +56,7 @@ function DevicePreview({ device }) {
           style={{ width: frameW, height: frameH, marginTop: pad }}
         >
           <iframe
-            src="/render"
+            src={previewUrl()}
             title="Portfolio preview"
             onLoad={() => setLoaded(true)}
             className={cn('absolute top-0 left-0 origin-top-left border-0 transition-opacity duration-300', loaded ? 'opacity-100' : 'opacity-0')}
@@ -97,7 +98,7 @@ export default function DesignStep() {
                     selected ? 'border-accent ring-1 ring-accent' : 'border-ink/10 hover:border-ink/20',
                   )}
                 >
-                  <ScaledFrame src={`/render?t=${t.id}`} width={1280} title={`${t.name} thumbnail`} className="aspect-[16/9] w-full" style={{ background: t.background }} />
+                  <ScaledFrame src={previewUrl({ t: t.id })} width={1280} title={`${t.name} thumbnail`} className="aspect-[16/9] w-full" style={{ background: t.background }} />
                   <div className="flex items-center justify-between gap-3 border-t border-ink/8 px-3 py-2.5">
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-ink">{t.name}</p>
@@ -201,7 +202,7 @@ export default function DesignStep() {
               </button>
             ))}
           </div>
-          <Button variant="ghost" size="sm" onClick={() => window.open('/render', '_blank', 'noopener')}>
+          <Button variant="ghost" size="sm" onClick={() => window.open(previewUrl(), '_blank', 'noopener')}>
             <ExternalLink className="size-4" />
             <span className="hidden sm:inline">Open</span>
           </Button>

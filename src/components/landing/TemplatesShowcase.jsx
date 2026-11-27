@@ -8,6 +8,7 @@ import BrowserChrome from '../preview/BrowserChrome.jsx'
 import Button from '../ui/Button.jsx'
 import SectionHeader, { Container } from './SectionHeader.jsx'
 import { cn } from '../../lib/cn.js'
+import { previewUrl } from '../../lib/preview.js'
 
 export default function TemplatesShowcase() {
   const [active, setActive] = useState(templates[0].id)
@@ -58,7 +59,7 @@ export default function TemplatesShowcase() {
           <div className="relative aspect-[4/3] w-full bg-raised sm:aspect-[16/10]">
             {seen.map((id) => (
               <div key={id} className={cn('absolute inset-0 transition-opacity duration-300', active === id ? 'opacity-100' : 'pointer-events-none opacity-0')}>
-                <ScaledFrame src={`/render?t=${id}&sample=1`} width={1280} interactive title={`${id} template preview`} className="size-full" />
+                <ScaledFrame src={previewUrl({ t: id, sample: '1' })} width={1280} interactive title={`${id} template preview`} className="size-full" />
               </div>
             ))}
           </div>

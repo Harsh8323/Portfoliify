@@ -8,7 +8,7 @@ import { Toaster } from 'sonner'
 import { store, startPersistence } from './store/index.js'
 import App from './App.jsx'
 
-const isRender = window.location.pathname.startsWith('/render')
+const isRender = new URLSearchParams(window.location.search).get('preview') === '1' || window.location.pathname.startsWith('/render')
 if (!isRender) startPersistence()
 
 createRoot(document.getElementById('root')).render(

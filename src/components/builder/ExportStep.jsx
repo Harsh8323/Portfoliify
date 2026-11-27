@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Check, Copy, Download, FileCode2, FileText, Fo
 import Button from '../ui/Button.jsx'
 import Mark from '../ui/Mark.jsx'
 import ScaledFrame from '../preview/ScaledFrame.jsx'
+import { previewUrl } from '../../lib/preview.js'
 import { getTemplate, accentFor } from '../../templates/registry.js'
 import { markExported } from '../../store/builderSlice.js'
 import { buildPortfolioZip, saveBlob, slugify } from '../../lib/exporter.js'
@@ -95,7 +96,7 @@ export default function ExportStep() {
 
       <div className="mt-8 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="overflow-hidden rounded-2xl border border-ink/8 bg-card">
-          <ScaledFrame src="/render" width={1280} title="Final preview" className="aspect-[16/9] w-full border-b border-ink/8" style={{ background: template.background }} />
+          <ScaledFrame src={previewUrl()} width={1280} title="Final preview" className="aspect-[16/9] w-full border-b border-ink/8" style={{ background: template.background }} />
           <div className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="font-medium text-ink">{data.basics.name || 'Untitled'}</span>
