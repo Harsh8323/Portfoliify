@@ -1,193 +1,71 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createAction, createSlice } from '@reduxjs/toolkit'
+import { cleanStrings, emptyResume, factories, normalizeResume } from '../lib/schema.js'
 
-const getInitialResumeState = () => ({
-  personalInfo: {
-    name: '',
-    title: '',
-    email: '',
-    phone: '',
-    location: '',
-    website: '',
-    linkedin: '',
-    github: '',
-    summary: '',
-  },
-  experience: [],
-  education: [],
-  skills: [],
-  projects: [],
-  certifications: [],
-});
+export const hydrate = createAction('app/hydrate')
 
-const loadInitialState = () => {
-  try {
-    const serializedState = localStorage.getItem('portfoliify_resume_data');
-    if (serializedState) {
-      return JSON.parse(serializedState);
-    }
-  } catch (err) {
-    console.error("Could not load state from localStorage", err);
-  }
-  return getInitialResumeState();
-};
+const emptyMeta = () => ({ source: null, fileName: '', rawText: '', sections: [], pages: 0, importedAt: null })
+
+const initialState = { data: emptyResume(), meta: emptyMeta() }
 
 const resumeSlice = createSlice({
   name: 'resume',
-  initialState: loadInitialState(),
+  initialState,
   reducers: {
-    setResumeData: (state, action) => {
-      console.log("[1. Reducer] setResumeData payload.projects:", action.payload.projects?.length, JSON.stringify(action.payload.projects));
-      console.log("[1. Reducer] state (before) projects:", state.projects?.length);
-      const result = { ...state, ...action.payload };
-      console.log("[1. Reducer] state (after) projects:", result.projects?.length);
-      return result;
-    },
-    updatePersonalInfo: (state, action) => {
-      state.personalInfo = { ...state.personalInfo, ...action.payload };
-    },
-    // Experience Reducers
-    addExperience: (state) => {
-      state.experience.push({
-        id: crypto.randomUUID(),
-        company: 'New Company',
-        position: 'Software Engineer',
-        startDate: '',
-        endDate: '',
-        description: ['Job responsibility / accomplishment'],
-        current: false,
-      });
-    },
-    updateExperience: (state, action) => {
-      const { id, updates } = action.payload;
-      const index = state.experience.findIndex(item => item.id === id);
-      if (index !== -1) {
-        state.experience[index] = { ...state.experience[index], ...updates };
+    loadResume(state, { payload }) {
+      state.data = normalizeResume(payload.data)
+      state.meta = {
+        ...emptyMeta(),
+        source: payload.source || 'pdf',
+        fileName: payload.fileName || '',
+        rawText: payload.rawText || '',
+        sections: payload.sections || [],
+        pages: payload.pages || 0,
+        importedAt: Date.now(),
       }
     },
-    deleteExperience: (state, action) => {
-      state.experience = state.experience.filter(item => item.id !== action.payload);
+    updateBasics(state, { payload }) {
+      Object.assign(state.data.basics, cleanStrings(payload))
     },
-    // Education Reducers
-    addEducation: (state) => {
-      state.education.push({
-        id: crypto.randomUUID(),
-        institution: 'University Name',
-        degree: 'Bachelor of Science',
-        field: 'Computer Science',
-        startDate: '',
-        endDate: '',
-        gpa: '',
-      });
+    addItem: {
+      reducer(state, { payload }) {
+        const { section, item, index } = payload
+        const list = state.data[section]
+        if (typeof index === 'number') list.splice(index, 0, item)
+        else list.push(item)
+      },
+      prepare(section, values = {}, index) {
+        return { payload: { section, item: factories[section](cleanStrings(values)), index } }
+      },
     },
-    updateEducation: (state, action) => {
-      const { id, updates } = action.payload;
-      const index = state.education.findIndex(item => item.id === id);
-      if (index !== -1) {
-        state.education[index] = { ...state.education[index], ...updates };
-      }
+    updateItem(state, { payload }) {
+      const { section, id, patch } = payload
+      const item = state.data[section].find((i) => i.id === id)
+      if (item) Object.assign(item, cleanStrings(patch))
     },
-    deleteEducation: (state, action) => {
-      state.education = state.education.filter(item => item.id !== action.payload);
+    removeItem(state, { payload }) {
+      const { section, id } = payload
+      state.data[section] = state.data[section].filter((i) => i.id !== id)
     },
-    // Skills Reducers
-    setSkills: (state, action) => {
-      state.skills = action.payload;
+    moveItem(state, { payload }) {
+      const { section, id, direction } = payload
+      const list = state.data[section]
+      const from = list.findIndex((i) => i.id === id)
+      const to = from + direction
+      if (from < 0 || to < 0 || to >= list.length) return
+      const [item] = list.splice(from, 1)
+      list.splice(to, 0, item)
     },
-    addSkillCategory: (state, action) => {
-      state.skills.push({
-        category: action.payload || 'New Category',
-        items: [],
-      });
-    },
-    updateSkillCategory: (state, action) => {
-      const { index, category } = action.payload;
-      if (state.skills[index]) {
-        state.skills[index].category = category;
-      }
-    },
-    addSkillItem: (state, action) => {
-      const { categoryIndex, item } = action.payload;
-      if (state.skills[categoryIndex] && !state.skills[categoryIndex].items.includes(item)) {
-        state.skills[categoryIndex].items.push(item);
-      }
-    },
-    removeSkillItem: (state, action) => {
-      const { categoryIndex, item } = action.payload;
-      if (state.skills[categoryIndex]) {
-        state.skills[categoryIndex].items = state.skills[categoryIndex].items.filter(i => i !== item);
-      }
-    },
-    deleteSkillCategory: (state, action) => {
-      state.skills.splice(action.payload, 1);
-    },
-    // Projects Reducers
-    addProject: (state) => {
-      state.projects.push({
-        id: crypto.randomUUID(),
-        name: 'Project Name',
-        description: 'Describe the goal, challenges and results of this project.',
-        technologies: ['React', 'Tailwind CSS'],
-        link: '',
-      });
-    },
-    updateProject: (state, action) => {
-      const { id, updates } = action.payload;
-      const index = state.projects.findIndex(item => item.id === id);
-      if (index !== -1) {
-        state.projects[index] = { ...state.projects[index], ...updates };
-      }
-    },
-    deleteProject: (state, action) => {
-      state.projects = state.projects.filter(item => item.id !== action.payload);
-    },
-    // Certifications Reducers
-    addCertification: (state) => {
-      state.certifications.push({
-        id: crypto.randomUUID(),
-        name: 'Certification Name',
-        issuer: 'Issuing Organization',
-        date: '',
-      });
-    },
-    updateCertification: (state, action) => {
-      const { id, updates } = action.payload;
-      const index = state.certifications.findIndex(item => item.id === id);
-      if (index !== -1) {
-        state.certifications[index] = { ...state.certifications[index], ...updates };
-      }
-    },
-    deleteCertification: (state, action) => {
-      state.certifications = state.certifications.filter(item => item.id !== action.payload);
-    },
-    // Reset Reducer
-    resetResumeData: () => {
-      return getInitialResumeState();
+    resetResume() {
+      return { data: emptyResume(), meta: emptyMeta() }
     },
   },
-});
+  extraReducers: (builder) => {
+    builder.addCase(hydrate, (state, { payload }) => {
+      if (!payload?.resume) return state
+      return { data: normalizeResume(payload.resume.data), meta: { ...emptyMeta(), ...payload.resume.meta } }
+    })
+  },
+})
 
-export const {
-  setResumeData,
-  updatePersonalInfo,
-  addExperience,
-  updateExperience,
-  deleteExperience,
-  addEducation,
-  updateEducation,
-  deleteEducation,
-  setSkills,
-  addSkillCategory,
-  updateSkillCategory,
-  addSkillItem,
-  removeSkillItem,
-  deleteSkillCategory,
-  addProject,
-  updateProject,
-  deleteProject,
-  addCertification,
-  updateCertification,
-  deleteCertification,
-  resetResumeData,
-} = resumeSlice.actions;
-
-export default resumeSlice.reducer;
+export const { loadResume, updateBasics, addItem, updateItem, removeItem, moveItem, resetResume } = resumeSlice.actions
+export default resumeSlice.reducer

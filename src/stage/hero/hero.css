@@ -1,0 +1,829 @@
+/* Portfoliify's builder, corner bleed: the window sits one gutter in from the top
+   and the left and runs off the right and bottom. */
+
+.fh .ss-stage {
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--ss-well);
+}
+
+.fh .fh-window {
+  position: absolute;
+  box-shadow: var(--ss-shadow-hero);
+}
+
+.fh .fh-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--ss-surface);
+}
+
+/* ---- Header: brand, steps, the download ---- */
+
+.fh .fh-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 28px;
+  height: 56px;
+  padding: 0 calc(16px + var(--bleed)) 0 24px;
+  border-bottom: 1px solid var(--ss-line);
+}
+
+.fh .fh-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+  --color-paper: var(--ss-surface);
+}
+
+.fh .fh-logo {
+  width: 20px;
+  height: 20px;
+}
+
+.fh .fh-steps {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fh .fh-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ss-text-faint);
+  will-change: transform;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.fh .fh-step[data-state='done'] {
+  color: var(--ss-text);
+}
+
+.fh .fh-step[data-state='current'] {
+  background: var(--ss-accent-soft);
+  color: var(--ss-accent-text);
+}
+
+.fh .fh-step__n {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--ss-ink-4);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.fh .fh-step[data-state='current'] .fh-step__n {
+  background: var(--ss-accent);
+  box-shadow: none;
+  color: #fff;
+}
+
+.fh .fh-step[data-state='done'] .fh-step__n {
+  background: var(--ss-ink-2);
+  box-shadow: none;
+  color: var(--ss-text-strong);
+}
+
+.fh .fh-step__n .ss-states__item {
+  display: grid;
+  place-items: center;
+}
+
+.fh .fh-header .ss-button {
+  margin-left: auto;
+}
+
+/* ---- Main: found fields on the left, the preview on the right ---- */
+
+.fh .fh-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.fh .fh-fields {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  width: 360px;
+  padding: 18px 14px 0;
+  border-right: 1px solid var(--ss-line);
+}
+
+.fh .fh-label {
+  margin: 0 10px 8px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ss-text-faint);
+}
+
+.fh .fh-row {
+  --ss-row-title: 13px;
+  --ss-row-subtitle: 13px;
+  --ss-row-line: 17px;
+  --ss-row-line-2: 18px;
+  column-gap: 12px;
+}
+
+.fh .fh-row .ss-row__title {
+  font-weight: 500;
+  color: var(--ss-text);
+}
+
+.fh .fh-row .ss-row__subtitle {
+  color: var(--ss-text-strong);
+}
+
+.fh .fh-row__icon {
+  color: var(--ss-icon);
+  transition: color 0.3s ease;
+}
+
+.fh .fh-row[data-found] .fh-row__icon {
+  color: var(--ss-accent);
+}
+
+.fh .fh-check {
+  --ss-success: var(--ss-accent);
+}
+
+.fh .fh-pane {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--ss-canvas);
+}
+
+.fh .fh-panebar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 56px;
+  padding: 0 calc(20px + var(--bleed)) 0 20px;
+}
+
+.fh .fh-hint {
+  font-size: 13px;
+  color: var(--ss-text-faint);
+}
+
+.fh .fh-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 7px 0 9px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ss-surface);
+  box-shadow: inset 0 0 0 1px var(--ss-ink-3);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.fh .fh-chip__name {
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.fh .fh-chip__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--ss-text-faint);
+}
+
+/* Room for the count's last width, so the end slot never moves as it rolls */
+.fh .fh-chip__count {
+  min-width: 64px;
+  color: var(--ss-text);
+}
+
+.fh .fh-chip__end {
+  color: var(--ss-text-faint);
+}
+
+.fh .fh-chip__end .ss-states__item {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+.fh .fh-chip__x {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  color: var(--ss-icon);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.fh .fh-chip__x[data-hover] {
+  background: var(--ss-ink-2);
+  color: var(--ss-text-strong);
+}
+
+/* The read runs along the chip's foot and fades once it is done */
+.fh .fh-chip__meter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 0;
+  background: transparent;
+  transition: opacity 0.3s ease 0.15s;
+}
+
+.fh .fh-chip__meter .ss-meter__fill {
+  background: var(--ss-accent);
+  transition-duration: 0.38s;
+}
+
+.fh .fh-chip[data-read] .fh-chip__meter {
+  opacity: 0;
+}
+
+.fh .fh-seg {
+  flex: none;
+  will-change: transform;
+}
+
+.fh .fh-seg .ss-seg__option {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.fh .fh-seg .ss-seg__thumb {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.fh .fh-seg[data-none] .ss-seg__thumb {
+  opacity: 0;
+}
+
+.fh .fh-seg[data-none] .ss-seg__option[data-on] {
+  color: var(--ss-text);
+}
+
+/* ---- The frame: drop area, the page as read, the site ---- */
+
+.fh .fh-frame {
+  position: relative;
+  flex: 1;
+  margin: 0 calc(20px + var(--bleed)) 0 20px;
+}
+
+.fh .fh-frame > * {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fh .fh-frame > [data-show] {
+  opacity: 1;
+}
+
+.fh .fh-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 330px;
+  /* Centers the words on their ink rather than their line boxes */
+  padding-bottom: 13px;
+  border: 1.5px dashed var(--ss-ink-5);
+  border-radius: 14px;
+  transition: opacity 0.3s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.fh .fh-drop[data-over] {
+  border-color: var(--ss-accent);
+  background: color-mix(in srgb, var(--ss-accent) 5%, transparent);
+}
+
+.fh .fh-drop__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--ss-surface);
+  box-shadow: var(--ss-shadow-card), inset 0 0 0 1px var(--ss-ink-3);
+  color: var(--ss-accent);
+}
+
+.fh .fh-drop__title {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ss-text-strong);
+}
+
+.fh .fh-drop__sub {
+  font-size: 13px;
+  color: var(--ss-text);
+}
+
+.fh .fh-page {
+  display: flex;
+  justify-content: center;
+  transform: translateY(10px);
+}
+
+.fh .fh-page[data-show] {
+  transform: none;
+}
+
+.fh .fh-page__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 400px;
+  height: 520px;
+  padding: 34px 36px;
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(31, 27, 22, 0.06), 0 10px 28px -10px rgba(31, 27, 22, 0.22);
+}
+
+.fh .fh-page__name {
+  display: block;
+  font-family: 'Newsreader', ui-serif, Georgia, serif;
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ss-text-strong);
+}
+
+.fh .fh-page__contact {
+  display: flex;
+  gap: 10px;
+  margin-top: -4px;
+}
+
+.fh .fh-page__rule {
+  height: 1px;
+  background: var(--ss-line);
+}
+
+.fh .fh-page__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.fh .fh-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* A proofreading mark in the margin beside each block once it is read */
+.fh .fh-block::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: -14px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ss-accent);
+  opacity: 0;
+  transform: scaleY(0.4);
+  transform-origin: top;
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fh .fh-block[data-found]::before {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Bento, as the preview draws it ---- */
+
+.fh .fh-site {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 480px;
+  padding: 10px;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: #f3f3ef;
+  box-shadow: 0 0 0 1px rgba(31, 27, 22, 0.08), 0 10px 28px -12px rgba(31, 27, 22, 0.22);
+  transform: translateY(10px);
+  font-family: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --bento: #f0603c;
+  --bento-ink: #18181b;
+  --bento-tile: #fff;
+  --bento-ring: 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+
+.fh .fh-site[data-show] {
+  transform: none;
+}
+
+.fh .fh-site__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  padding: 0 6px 0 20px;
+  border-radius: 12px;
+  background: var(--bento-tile);
+  box-shadow: var(--bento-ring);
+}
+
+.fh .fh-site__brand,
+.fh .fh-site__name,
+.fh .fh-site__figure {
+  font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  color: var(--bento-ink);
+}
+
+.fh .fh-site__brand {
+  font-size: 15px;
+}
+
+.fh .fh-site__stop {
+  color: var(--bento);
+}
+
+.fh .fh-site__hello {
+  width: 72px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bento-ink);
+}
+
+.fh .fh-site__grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 10px;
+}
+
+.fh .fh-tile {
+  border-radius: 16px;
+  background: var(--bento-tile);
+  box-shadow: var(--bento-ring);
+}
+
+.fh .fh-tile--intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: span 4;
+  grid-row: span 2;
+  min-height: 218px;
+  padding: 20px;
+}
+
+.fh .fh-site__name {
+  display: block;
+  font-size: 46px;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.fh .fh-site__headline {
+  display: block;
+  margin-top: 10px;
+  font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #52525b;
+}
+
+.fh .fh-site__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.fh .fh-tile--accent {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  grid-column: span 2;
+  min-height: 112px;
+  padding: 16px;
+  background: var(--bento);
+  box-shadow: none;
+}
+
+.fh .fh-site__figure {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.fh .fh-site__onaccent {
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+
+.fh .fh-tile--contact {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: span 2;
+  padding: 16px;
+}
+
+.fh .fh-site__field {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #f4f4f5;
+}
+
+.fh .fh-tile--links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-column: span 6;
+  gap: 8px;
+  padding: 10px;
+}
+
+.fh .fh-site__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 12px;
+  background: #fafafa;
+  box-shadow: var(--bento-ring);
+}
+
+.fh .fh-site__linkicon {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--bento-ink);
+}
+
+.fh .fh-site__linktext {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ---- The PDF icon ---- */
+
+.fh .fh-pdf {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 58px;
+  border-radius: 3px;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(31, 27, 22, 0.16), 0 2px 6px -2px rgba(31, 27, 22, 0.24);
+  clip-path: polygon(0 0, 70% 0, 100% 23%, 100% 100%, 0 100%);
+  will-change: transform;
+}
+
+.fh .fh-pdf::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 23%;
+  background: linear-gradient(225deg, transparent 50%, #e6e0d6 50%);
+}
+
+.fh .fh-pdf__band {
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  height: 12px;
+  background: var(--ss-accent);
+}
+
+.fh .fh-pdf[data-small] {
+  flex: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px #cfc7ba;
+  clip-path: none;
+}
+
+.fh .fh-pdf[data-small]::before {
+  display: none;
+}
+
+.fh .fh-pdf[data-small] .fh-pdf__band {
+  bottom: 4px;
+  height: 5px;
+}
+
+/* ---- The drag image: the icon and its name on a selection pill ---- */
+
+.fh .fh-drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.fh .fh-drag[data-show] {
+  opacity: 0.88;
+}
+
+.fh .fh-drag__inner {
+  display: flex;
+  will-change: transform;
+}
+
+.fh .fh-drag[data-dropped] {
+  opacity: 0;
+  transition: opacity 0.22s ease-in;
+}
+
+.fh .fh-drag[data-dropped] .fh-drag__inner {
+  transform: scale(0.5);
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ---- Compact: the templates move up into the header and the download sits
+   beside the file, so the preview keeps most of a phone column ---- */
+
+.fh .ss-stage[data-layout='compact'] .fh-header {
+  gap: 12px;
+  height: 46px;
+  padding: 0 calc(10px + var(--bleed)) 0 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-header .fh-seg {
+  flex: 1;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-seg .ss-seg__option {
+  height: 26px;
+  padding: 0 4px;
+  font-size: 12px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-panebar {
+  gap: 10px;
+  height: 52px;
+  padding: 0 calc(10px + var(--bleed)) 0 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-chip__name,
+.fh .ss-stage[data-layout='compact'] .fh-chip__dot {
+  display: none;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-frame {
+  margin: 0 calc(14px + var(--bleed)) 0 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-drop {
+  height: 196px;
+  gap: 4px;
+  padding-bottom: 9px;
+  border-radius: 12px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-drop__icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 6px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-drop__title {
+  font-size: 15px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-drop__sub {
+  font-size: 12px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-page__sheet {
+  width: 240px;
+  height: 420px;
+  gap: 10px;
+  padding: 20px 22px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-page__name {
+  font-size: 20px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-block::before {
+  left: -10px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site {
+  height: 300px;
+  padding: 8px;
+  gap: 8px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__head {
+  height: 34px;
+  padding: 0 5px 0 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__hello {
+  width: 56px;
+  height: 24px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__grid {
+  gap: 8px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-tile--intro {
+  grid-column: span 6;
+  grid-row: auto;
+  min-height: 0;
+  gap: 22px;
+  padding: 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__name {
+  font-size: 32px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__headline {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-tile--accent {
+  grid-column: span 3;
+  min-height: 92px;
+  padding: 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__figure {
+  font-size: 30px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-tile--contact {
+  grid-column: span 3;
+  padding: 14px;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__field .ss-bar {
+  width: 56px !important;
+}
+
+.fh .ss-stage[data-layout='compact'] .fh-site__summary,
+.fh .ss-stage[data-layout='compact'] .fh-tile--links {
+  display: none;
+}
